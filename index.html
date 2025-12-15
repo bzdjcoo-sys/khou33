@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BTBite | Cyber Gaming Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --neon:#00f7ff;
+ --pink:#ff0077;
+ --dark:#02030a;
+}
+*{box-sizing:border-box;font-family:'Orbitron',sans-serif;margin:0;padding:0}
+
+body{
+ background:radial-gradient(circle at top,#0a1a2f,#02030a 70%);
+ color:white;
+ overflow-x:hidden;
+}
+
+/* CENTERING */
+.center{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ min-height:100vh;
+}
+
+/* LOGIN BOX */
+.login-box{
+ background:rgba(0,0,0,.7);
+ border:1px solid var(--neon);
+ box-shadow:0 0 30px var(--neon);
+ padding:40px;
+ border-radius:18px;
+ text-align:center;
+ width:90%;
+ max-width:320px;
+}
+.login-box input{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ background:black;
+ border:1px solid var(--neon);
+ color:white;
+ border-radius:8px;
+ font-size:16px;
+}
+.login-box button{
+ width:100%;
+ padding:14px;
+ background:linear-gradient(45deg,var(--neon),var(--pink));
+ border:none;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+ font-size:16px;
+}
+
+/* HEADER */
+header{
+ position:sticky;
+ top:0;
+ background:rgba(0,0,0,.6);
+ backdrop-filter:blur(15px);
+ padding:15px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid rgba(0,247,255,.2);
+ z-index:10;
+}
+header h1{color:var(--neon);text-shadow:0 0 20px var(--neon);font-size:20px;}
+#user{font-size:14px;}
+
+/* HERO */
+.hero{text-align:center;padding:80px 20px}
+.hero h2{
+ font-size:7vw;
+ text-shadow:0 0 20px var(--neon),0 0 40px var(--pink)
+}
+.hero p{font-size:14px}
+
+/* STORE */
+.store{padding:60px 20px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+ width:100%;
+ max-width:1200px;
+ margin:auto;
+}
+.card{
+ background:linear-gradient(145deg,rgba(0,0,0,.7),rgba(10,20,40,.8));
+ border-radius:18px;
+ overflow:hidden;
+ box-shadow:0 0 25px rgba(0,247,255,.25);
+ transition:.4s;
+ position:relative;
+}
+.card::before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(120deg,transparent 40%,rgba(0,247,255,.2),transparent 60%);
+ opacity:0;transition:.4s
+}
+.card:active::before{opacity:0.3;transform:scale(1.02);}
+.card:hover::before{opacity:1}
+.card img{width:100%;height:180px;object-fit:cover;}
+.card .content{text-align:center;padding:15px}
+.card h3{text-shadow:0 0 10px var(--neon);font-size:16px;}
+.card button{
+ margin-top:10px;padding:12px;width:90%;
+ background:linear-gradient(45deg,var(--pink),var(--neon));
+ border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:14px
+}
+.offer-box{
+ margin-top:8px;padding:6px;border:1px solid var(--neon);
+ border-radius:8px;color:var(--neon);
+ animation:pulse 1.5s infinite;
+ box-shadow:0 0 10px var(--neon);
+ font-size:12px
+}
+@keyframes pulse{
+ 0%{box-shadow:0 0 5px var(--neon)}
+ 50%{box-shadow:0 0 15px var(--pink)}
+ 100%{box-shadow:0 0 5px var(--neon)}
+}
+.countdown{
+ color:#00ff99;
+ font-size:12px;
+ margin-top:4px;
+ animation:blink 1s infinite
+}
+@keyframes blink{50%{opacity:.4}}
+
+/* ADMIN PANEL */
+#adminPanel{
+ display:none;margin-top:40px;
+ background:rgba(0,0,0,.6);
+ border:1px solid var(--pink);
+ box-shadow:0 0 20px var(--pink);
+ padding:20px;border-radius:15px;text-align:center
+}
+#adminPanel input{
+ padding:12px;width:90%;margin:5px;
+ background:black;border:1px solid var(--neon);color:white;border-radius:8px
+}
+#adminPanel button{
+ margin-top:10px;padding:12px 25px;
+ background:linear-gradient(45deg,var(--neon),var(--pink));
+ border:none;border-radius:10px;font-weight:bold;cursor:pointer
+}
+
+/* CONTACT */
+.contact{text-align:center;padding:60px 20px}
+.contact a{
+ display:inline-block;margin:10px;padding:12px 20px;
+ background:black;border:1px solid var(--neon);
+ border-radius:25px;color:white;text-decoration:none;
+ box-shadow:0 0 10px var(--neon)
+}
+footer{text-align:center;padding:25px;color:var(--neon);opacity:.7}
+
+/* MEDIA QUERIES */
+@media screen and (max-width:600px){
+ .hero h2{font-size:9vw;}
+ .card img{height:140px;}
+ .login-box{padding:25px;}
+ header h1{font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="center">
+ <div class="login-box">
+  <h2>LOGIN</h2>
+  <input id="username" placeholder="Username">
+  <input id="password" placeholder="Password" type="password">
+  <button onclick="login()">CONTINUE</button>
+ </div>
+</div>
+
+<header>
+ <h1>BTBite</h1>
+ <div id="user"></div>
+</header>
+
+<section class="hero">
+ <h2>CYBER GAMING STORE</h2>
+ <p>🔥 Free games, Robux, Valorant, Free Fire</p>
+</section>
+
+<section class="store">
+ <div class="grid">
+   <div class="card">
+     <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1987080/header.jpg">
+     <div class="content">
+       <h3>Inside The Backrooms</h3>
+       <div class="offer-box">FREE DOWNLOAD</div>
+       <div class="countdown">Limited Time</div>
+       <button onclick="window.open('https://gofile.io/d/inqLvK','_blank')">Download</button>
+     </div>
+   </div>
+   <div class="card">
+     <img src="https://upload.wikimedia.org/wikipedia/en/a/a5/Grand_Theft_Auto_V.png">
+     <div class="content">
+       <h3>GTA V</h3>
+       <div class="offer-box">-50% OFF</div>
+       <div class="countdown">Limited Time</div>
+       <button onclick="contact()">Buy</button>
+     </div>
+   </div>
+   <div class="card">
+     <img src="https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png">
+     <div class="content">
+       <h3>Minecraft</h3>
+       <div class="offer-box">BEST SELLER</div>
+       <div class="countdown">Hot Deal</div>
+       <button onclick="contact()">Buy</button>
+     </div>
+   </div>
+ </div>
+
+ <!-- ADMIN PANEL -->
+ <div id="adminPanel">
+   <h2>ADMIN UPLOAD</h2>
+   <input id="gname" placeholder="Game Name">
+   <input id="gimg" placeholder="Image URL">
+   <input id="glink" placeholder="Download Link">
+   <button onclick="uploadGame()">UPLOAD</button>
+ </div>
+
+ <div class="grid" id="uploadedGames"></div>
+</section>
+
+<section class="contact">
+ <h2>Contact</h2>
+ <a href="https://wa.me/212719169159" target="_blank">WhatsApp</a>
+ <a href="https://instagram.com/__n4g2" target="_blank">Instagram</a>
+ <a href="https://discord.com/users/27w8" target="_blank">Discord</a>
+</section>
+
+<footer>© BTBite Cyber Store</footer>
+
+<script>
+let games = JSON.parse(localStorage.getItem("games")||"[]");
+
+function login(){
+ const u = username.value.trim();
+ const p = password.value.trim();
+ if(!u || !p) return alert("Enter username and password");
+ localStorage.setItem("user", u);
+ localStorage.setItem("pass", p);
+ login.style.display="none";
+ user.innerText="Welcome "+u;
+
+ if(u.toLowerCase().includes("admin")) adminPanel.style.display="block";
+
+ // WhatsApp notification (user has to click)
+ const link = `https://wa.me/212719169159?text=New user entered: ${u}`;
+ window.open(link,'_blank');
+}
+
+// auto login
+if(localStorage.getItem("user") && localStorage.getItem("pass")){
+ login.style.display="none";
+ user.innerText="Welcome "+localStorage.getItem("user");
+ if(localStorage.getItem("user").toLowerCase().includes("admin"))
+    adminPanel.style.display="block";
+}
+
+function contact(){alert("Contact us on social media to buy this game");}
+
+games.forEach(addGame);
+
+function uploadGame(){
+ if(!gname.value||!gimg.value||!glink.value)return alert("Fill all fields");
+ const g={name:gname.value,img:gimg.value,link:glink.value};
+ games.push(g);
+ localStorage.setItem("games",JSON.stringify(games));
+ addGame(g);
+ gname.value=gimg.value=glink.value="";
+}
+
+function addGame(g){
+ const c=document.createElement("div");
+ c.className="card";
+ c.innerHTML=`<img src="${g.img}"><div class="content"><h3>${g.name}</h3><div class="offer-box">NEW UPLOAD</div><button onclick="window.open('${g.link}','_blank')">Download</button></div>`;
+ uploadedGames.appendChild(c);
+}
+
+// card 3D tap effect
+document.querySelectorAll(".card").forEach(card=>{
+ card.addEventListener("mousemove",e=>{
+  const r=card.getBoundingClientRect();
+  const x=e.clientX-r.left;
+  const y=e.clientY-r.top;
+  card.style.transform=`perspective(800px) rotateY(${(x-r.width/2)/18}deg) rotateX(${-(y-r.height/2)/18}deg) scale(1.08)`;
+ });
+ card.addEventListener("mouseleave",()=>card.style.transform="scale(1)");
+ card.addEventListener("touchstart",()=>card.style.transform="scale(1.05)");
+ card.addEventListener("touchend",()=>card.style.transform="scale(1)");
+});
+</script>
+
+</body>
+</html>
